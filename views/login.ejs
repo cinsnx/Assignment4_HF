@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+<section class="hero auth-page">
+    <h2 class="section-title">Login</h2>
+
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to continue to the Marketplace.</p>
+
+            <p id="loginMsg" class="form-msg"></p>
+
+            <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input class="form-input"
+                type="text" id="username"
+                name="username" placeholder="Enter your username"
+                required/>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input class="form-input"
+                type="password" id="password"
+                name="password" placeholder="Enter your password"
+                required/>
+            </div>
+
+            <button type="submit" class="btn btn-full">Login</button>
+            </form>
+
+            <p class="auth-link">
+            Don't have an account? <a href="/login/register">Register</a>
+            </p>
+        </div>
+    </div>
+    <script src="/javascripts/login.js"></script>
+</section>
+<%- include('partials/footer') %>

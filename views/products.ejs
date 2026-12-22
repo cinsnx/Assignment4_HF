@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<section>
+    <h2 class="section-title">Marketplace Products</h2>
+    
+    <% if (!products || products.length === 0) { %>
+      <p class="hero-tagline">No products available right now.</p>
+    <% } else { %>
+      <div class="link-grid">
+        <% products.forEach(function(product) { %>
+          <div class="link-card">
+            <h3><%= product.name %></h3>
+            
+            <div class="card-info">
+              <p><strong>Category:</strong> <%= product.category %></p>
+              <p><strong>Price:</strong> $<%= product.price %></p>
+              <p><strong>Quantity:</strong> <%= product.quantity %></p>
+              <p><%= product.description %></p>
+            </div>
+
+            <img 
+                src="<%= product.image ? product.image : '/images/default-placeholder.png' %>" 
+                alt="<%= product.name %>" 
+            />
+            <!-- Images in "/images" are AI-generated -->
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+</section>
+<%- include('partials/footer') %>
